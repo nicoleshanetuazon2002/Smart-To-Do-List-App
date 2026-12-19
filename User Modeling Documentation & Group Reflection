@@ -1,0 +1,75 @@
+User Modeling Documentation: Smart To-Do List Application
+
+
+1. User Profiles & Characteristics
+
+To demonstrate adaptive user modeling, the Smart To-Do List Application supports two distinct user archetypes with contrasting workflows, constraints, and task management habits.
+
+User Type A: The Deadline-Driven Student
+
+• Characteristics: Juggles multiple academic subjects, overlapping assignment deadlines, exams, and group projects. Schedules fluctuate daily based on class hours and study sessions, often leading to last-minute urgency.
+• Goals:
+	• Avoid missing strict submission deadlines.
+	• Break large academic requirements (e.g., research papers, coding prototypes) into manageable study steps.
+	• Track daily study progress and maintain academic momentum.
+• Needs:
+	• Immediate visibility into urgent tasks and upcoming due dates.
+	• Automated prioritization based on proximity to deadlines and academic weight.
+	• Quick search and filtering by subject or priority level.
+• Preferences:
+	• Visual priority indicators (e.g., High, Medium, Low) and deadline-first sorting.
+	• Actionable reminders and step-by-step task breakdowns rather than rigid hourly schedules.
+
+User Type B: The Time-Blocked Working Professional
+
+• Characteristics: Operates within structured 9-to-5 work hours filled with meetings, collaborative deliverables, and ongoing operational responsibilities. Context-switching is costly, and task volume is continuous rather than semester-based.
+• Goals:
+	• Maximize deep-work focus blocks between scheduled meetings.
+	• Balance high-impact project milestones with routine administrative duties.
+	• Review end-of-day productivity to plan the next workday efficiently.
+• Needs:
+	• Clear categorization between deep-focus tasks and quick administrative items.
+	• Persistent, reliable storage (SQLite) to maintain long-term backlogs without data loss.
+	• Fast task updating and status tracking as project requirements shift.
+• Preferences:
+	• Clean, distraction-free desktop interface (Tkinter) with rapid keyboard/mouse CRUD operations.
+	• Priority-first sorting paired with optional time-estimation or focus-window suggestions.
+
+2. Justification of Selected Features & How They Address User Needs
+
+
+Application Feature	Target User Need Addressed	User Modeling Justification
+Task Priority Assignment
+	Distinguishing urgent academic deadlines (Students) and high-impact deliverables (Professionals) from routine tasks.	Allows the system to adapt task ordering based on user type—surfacing deadline-critical items for students and high-impact work items for professionals.
+Real-Time Task Search & Filtering
+	Quickly locating specific coursework or project deliverables within a growing backlog.	Reduces cognitive load when users switch contexts between different classes or work projects.
+Persistent SQLite Storage (todo.db)
+	Reliable long-term tracking across study weeks or multi-month work sprints.	Ensures user profiles, task histories, and completion statuses persist across sessions without manual saving.
+In-Place Task Updating & Completion Tracking
+	Adapting to shifting assignment instructions, extended deadlines, or evolving project scopes.	Supports iterative workflows where tasks are refined or marked complete in real time, providing immediate visual feedback on progress.
+Adaptive AI Task Suggestions (with User Control)
+	Overcoming procrastination (Students) and decision fatigue during busy workdays (Professionals).	Tailors recommended next actions based on the active user profile while letting the user accept, edit, or dismiss suggestions.
+
+2. Justification of Selected Features & How They Address User NeedsExport to Sheets
+
+
+Group Reflection: The Importance of User Autonomy in Modern Intelligent Applications
+
+
+Why User Autonomy Matters
+
+Modern intelligent applications increasingly rely on automated sorting, predictive recommendations, and adaptive interfaces to reduce cognitive load. However, when an application makes rigid decisions without user input, it risks creating frustration, eroding trust, and disrupting personal workflows. Preserving user autonomy—ensuring the user remains the final decision-maker—transforms an intelligent system from a controlling tool into a supportive assistant.
+
+Insights from Prototype Development & Testing
+
+1. Balancing Automation with Manual Control:
+During development of our Python, Tkinter, and SQLite prototype, we observed that while automated priority sorting helps highlight urgent tasks, users frequently encounter real-world nuances that an algorithm cannot see (such as a professor extending a deadline verbally or a manager reprioritizing a meeting). Providing straightforward Update, Delete, and manual Priority controls ensured users could override system logic at any moment.
+
+2. Transparency Builds User Trust:
+Testing across both the Student and Working Professional profiles showed that users are far more receptive to intelligent task suggestions when the interface clearly displays why a task is prioritized (e.g., priority tags and clear status indicators) rather than hiding tasks behind opaque automation.
+
+3. Predictability and Persistence:
+Using SQLite (todo.db) to persistently store user edits reinforced user ownership over their data. Testers emphasized that intelligent features are only helpful when the underlying data remains predictable, editable, and fully under their control.
+
+4. Key Takeaway:
+Effective user modeling does not mean taking control away from the user. Instead, the best intelligent systems adapt to a user's profile and habits while keeping every action transparent, reversible, and subject to human judgment.
